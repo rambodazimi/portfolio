@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { VscArrowRight, VscGithub, VscMail, VscCode } from 'react-icons/vsc';
+import { VscArrowRight, VscGithub, VscMail, VscCode, VscCloudDownload } from 'react-icons/vsc';
 
 import { profile, getSocial } from '@/portfolio.config';
+import { assetPath } from '@/lib/assetPath';
 
 import styles from '@/styles/HomePage.module.css';
 
@@ -39,6 +40,15 @@ export default function HomePage() {
             <Link href="/about" className={styles.secondaryAction}>
               <span>Learn More</span>
             </Link>
+            <a
+              href={assetPath('/Rambod_Azimi_CV_November2026.pdf')}
+              download="Rambod_Azimi_CV_November2026.pdf"
+              className={styles.secondaryAction}
+              aria-label="Download CV (PDF, November 2026)"
+            >
+              <span>Download CV</span>
+              <VscCloudDownload size={18} aria-hidden="true" />
+            </a>
           </div>
 
           <div className={styles.links}>
